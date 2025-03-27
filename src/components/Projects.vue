@@ -1,73 +1,39 @@
 <script setup lang="ts">
-defineOptions({
-  name: 'ProjectGrid'
-})
+import { useLanguageStore } from '../stores/language'
 
-interface Project {
-  name: string
-  description: string
-  link: string
-}
+defineOptions({ name: 'ProjectGrid' })
 
-const projects: Project[] = [
-  {
-    name: "F1 Prognosis Website",
-    description: "Developed an interactive platform that enables users to predict outcomes for upcoming Formula 1 races, enhancing fan engagement and participation",
-    link: "https://github.com/RanyG961/F1-website"
-  },
-  {
-    name: "Advanced Online Word Processor",
-    description: "Created a sophisticated web-based word processing application featuring real-time collaborative editing, providing users with an efficient and seamless document creation experience.",
-    link: "https://github.com/RanyG961/HessCode"
-  },
-  {
-    name: "Wintter Social Network (Web Application)",
-    description: "Engineered a full-stack social networking site inspired by Twitter, offering functionalities such as posting, following, and real-time updates to foster user interaction.",
-    link: "https://github.com/RanyG961/Wintter-Social-Network"
-  },
-  {
-    name: "Wintter Social Network (Android Application)",
-    description: "Developed a native Android application mirroring the Wintter social network's features, ensuring a consistent and user-friendly mobile experience.",
-    link: "https://github.com/RanyG961/Wintter-Social-Network"
-  },
-  {
-    name: "Tiep.io Real-Time Multiplayer 2D Web Game",
-    description: "Designed and implemented a browser-based multiplayer game, Tiep.io, featuring real-time interactions and engaging 2D graphics, providing an entertaining online gaming experience.",
-    link: ""
-  }
-]
+const languageStore = useLanguageStore()
 </script>
 
 <template>
-  <div class="mx-auto max-w-7xl px-6 lg:px-8">
-    <div class="mx-auto max-w-2xl lg:max-w-4xl">
-      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
-        <div v-for="(project, index) in projects" :key="index" class="card group relative">
-          <div class="flex h-full flex-col justify-between">
-            <div>
-              <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                {{ project.name }}
-              </h3>
-              <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
-                {{ project.description }}
-              </p>
-            </div>
-            <div class="mt-4">
-              <a
-                v-if="project.link"
-                :href="project.link"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center text-sm font-medium text-primary-600 hover:text-primary-500"
-              >
-                View on GitHub
-                <svg class="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-              <span v-else class="text-sm text-gray-500 dark:text-gray-400">Private Project</span>
-            </div>
-          </div>
+  <div class="mt-16">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        v-for="(project, index) in languageStore.t.projects.items"
+        :key="index"
+        class="group relative flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
+      >
+        <div class="flex flex-1 flex-col">
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+            {{ project.title }}
+          </h3>
+          <p class="mt-2 flex-1 text-sm text-gray-600 dark:text-gray-300">
+            {{ project.description }}
+          </p>
+        </div>
+        <div v-if="project.link" class="mt-4">
+          <a
+            :href="project.link"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center text-sm font-medium text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300"
+          >
+            Voir le projet
+            <svg class="ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
         </div>
       </div>
     </div>

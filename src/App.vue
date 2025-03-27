@@ -1,8 +1,16 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import MainNavigation from './components/Navigation.vue'
 import ExperienceTimeline from './components/Experience.vue'
 import ProjectGrid from './components/Projects.vue'
 import ContactForm from './components/Contact.vue'
+import { useLanguageStore } from './stores/language'
+
+const languageStore = useLanguageStore()
+
+onMounted(() => {
+  languageStore.initializeLanguage()
+})
 </script>
 
 <template>
@@ -15,17 +23,41 @@ import ContactForm from './components/Contact.vue'
         <div class="container flex min-h-[calc(100vh-4rem)] items-center justify-center py-24 sm:py-32">
           <div class="mx-auto max-w-2xl text-center">
             <h1 class="text-balance">
-              Rany Ghazzawi
+              {{ languageStore.t.hero.title }}
             </h1>
             <p class="mt-6 text-balance">
-              Research and Development Engineer at Worldline, specializing in full-stack development and microservices architecture.
+              {{ languageStore.t.hero.subtitle }}
             </p>
             <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-x-6">
               <a href="#contact" class="btn w-full sm:w-auto">
-                Get in touch
+                {{ languageStore.t.hero.getInTouch }}
               </a>
               <a href="#projects" class="btn-secondary w-full sm:w-auto">
-                View Projects
+                {{ languageStore.t.hero.viewProjects }}
+              </a>
+            </div>
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-x-6">
+              <a
+                href="/src/assets/CV_EN.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
+              >
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                {{ languageStore.t.hero.downloadCV }}
+              </a>
+              <a
+                href="/src/assets/CV_FR.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
+              >
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                {{ languageStore.t.hero.downloadCVFR }}
               </a>
             </div>
           </div>
@@ -36,16 +68,16 @@ import ContactForm from './components/Contact.vue'
       <section id="about" class="section">
         <div class="container">
           <div class="mx-auto max-w-2xl lg:text-center">
-            <h2 class="section-title">About Me</h2>
+            <h2 class="section-title">{{ languageStore.t.about.title }}</h2>
             <p class="mt-6 text-balance">
-              I'm a passionate software engineer with expertise in full-stack development, microservices architecture, and modern web technologies. Currently based in Saint-Étienne, France, I work at Worldline where I develop secure messaging solutions for banks.
+              {{ languageStore.t.about.description }}
             </p>
             <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-x-6">
               <a href="https://github.com/RanyG961" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full sm:w-auto">
-                GitHub Profile
+                {{ languageStore.t.about.githubProfile }}
               </a>
               <a href="https://www.linkedin.com/in/rany-ghazzawi/" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full sm:w-auto">
-                LinkedIn Profile
+                {{ languageStore.t.about.linkedinProfile }}
               </a>
             </div>
           </div>
@@ -56,9 +88,9 @@ import ContactForm from './components/Contact.vue'
       <section id="experience" class="section bg-white dark:bg-gray-800">
         <div class="container">
           <div class="mx-auto max-w-2xl lg:text-center">
-            <h2 class="section-title">Experience</h2>
+            <h2 class="section-title">{{ languageStore.t.experience.title }}</h2>
             <p class="mt-6 text-balance">
-              My professional journey in software development.
+              {{ languageStore.t.experience.subtitle }}
             </p>
           </div>
           <ExperienceTimeline />
@@ -69,9 +101,9 @@ import ContactForm from './components/Contact.vue'
       <section id="projects" class="section">
         <div class="container">
           <div class="mx-auto max-w-2xl lg:text-center">
-            <h2 class="section-title">Projects</h2>
+            <h2 class="section-title">{{ languageStore.t.projects.title }}</h2>
             <p class="mt-6 text-balance">
-              A collection of my personal and professional projects.
+              {{ languageStore.t.projects.subtitle }}
             </p>
           </div>
           <ProjectGrid />
@@ -82,9 +114,9 @@ import ContactForm from './components/Contact.vue'
       <section id="contact" class="section bg-white dark:bg-gray-800">
         <div class="container">
           <div class="mx-auto max-w-2xl lg:text-center">
-            <h2 class="section-title">Get in Touch</h2>
+            <h2 class="section-title">{{ languageStore.t.contact.title }}</h2>
             <p class="mt-6 text-balance">
-              I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.
+              {{ languageStore.t.contact.subtitle }}
             </p>
           </div>
           <ContactForm />
@@ -111,7 +143,7 @@ import ContactForm from './components/Contact.vue'
             </a>
           </div>
           <p class="text-center text-xs leading-5 text-gray-500">
-            &copy; {{ new Date().getFullYear() }} Rany Ghazzawi. All rights reserved.
+            &copy; {{ new Date().getFullYear() }} Rany Ghazzawi. {{ languageStore.t.footer.copyright }}
           </p>
         </div>
       </div>

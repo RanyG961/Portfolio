@@ -2,14 +2,20 @@
 import { ref } from 'vue'
 import { Dialog } from '@headlessui/vue'
 import DarkModeToggle from './DarkModeToggle.vue'
+import LanguageSwitcher from './LanguageSwitcher.vue'
+import { useLanguageStore } from '../stores/language'
+import { translations } from '../i18n/translations'
 
 defineOptions({ name: 'MainNavigation' })
 
+const languageStore = useLanguageStore()
+const t = translations[languageStore.currentLanguage]
+
 const navigation = [
-  { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Contact', href: '#contact' },
+  { name: t.navigation.about, href: '#about' },
+  { name: t.navigation.experience, href: '#experience' },
+  { name: t.navigation.projects, href: '#projects' },
+  { name: t.navigation.contact, href: '#contact' },
 ]
 
 const mobileMenuOpen = ref(false)
@@ -45,7 +51,8 @@ const mobileMenuOpen = ref(false)
           {{ item.name }}
         </a>
       </div>
-      <div class="hidden lg:flex lg:flex-1 lg:justify-end">
+      <div class="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-4">
+        <LanguageSwitcher />
         <DarkModeToggle />
       </div>
     </nav>
@@ -80,10 +87,17 @@ const mobileMenuOpen = ref(false)
                 {{ item.name }}
               </a>
             </div>
-            <div class="py-6">
-              <div class="flex justify-center">
-                <DarkModeToggle />
-              </div>
+            <div class="py-6 flex justify-center gap-4">
+              <LanguageSwitcher />
+              <DarkModeToggle />
+            </div>
+            <div class="py-6 flex justify-center">
+              <a
+                href="#contact"
+                class="btn w-full sm:w-auto"
+              >
+                {{ languageStore.t.navigation.getInTouch }}
+              </a>
             </div>
           </div>
         </div>
