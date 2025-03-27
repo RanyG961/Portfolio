@@ -1,4 +1,8 @@
 <script setup lang="ts">
+defineOptions({
+  name: 'ExperienceTimeline'
+})
+
 interface Experience {
   position: string
   company: string

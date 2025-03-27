@@ -1,4 +1,8 @@
 <script setup lang="ts">
+defineOptions({
+  name: 'ContactForm'
+})
+
 import { ref } from 'vue'
 
 const form = ref({

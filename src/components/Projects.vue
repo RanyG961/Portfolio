@@ -1,4 +1,8 @@
 <script setup lang="ts">
+defineOptions({
+  name: 'ProjectGrid'
+})
+
 interface Project {
   name: string
   description: string

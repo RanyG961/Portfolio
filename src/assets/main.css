@@ -7,58 +7,105 @@
     @apply antialiased;
   }
   body {
-    @apply bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100;
+    @apply bg-gray-50 text-gray-900 transition-colors duration-200 dark:bg-gray-900 dark:text-gray-100;
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500;
+    @apply rounded-md bg-primary-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-primary-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 dark:bg-primary-500 dark:hover:bg-primary-400;
   }
   
   .btn-secondary {
-    @apply inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500;
+    @apply rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 transition-colors duration-200 hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:ring-gray-700 dark:hover:bg-gray-700;
   }
 
   .card {
-    @apply bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6;
+    @apply rounded-lg bg-white p-6 shadow-sm ring-1 ring-gray-900/5 transition-colors duration-200 dark:bg-gray-800 dark:ring-white/10;
   }
 
   .section-title {
-    @apply text-2xl font-bold text-gray-900 dark:text-white mb-4;
+    @apply text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl;
+  }
+
+  .container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 }
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
-}
-
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
-}
-
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
   }
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+/* Better focus styles */
+*:focus-visible {
+  @apply outline-none ring-2 ring-primary-500 ring-offset-2 dark:ring-offset-gray-900;
+}
+
+/* Responsive typography */
+h1 {
+  @apply text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl;
+}
+
+h2 {
+  @apply text-3xl font-bold tracking-tight sm:text-4xl;
+}
+
+h3 {
+  @apply text-2xl font-bold tracking-tight sm:text-3xl;
+}
+
+p {
+  @apply text-base leading-7 sm:text-lg;
+}
+
+/* Responsive spacing */
+.section {
+  @apply py-16 sm:py-24 lg:py-32;
+}
+
+/* Responsive grid */
+.grid-auto-fit {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+/* Responsive images */
+.responsive-img {
+  @apply h-auto w-full object-cover;
+}
+
+/* Responsive form elements */
+input, textarea {
+  @apply w-full rounded-md border-gray-300 shadow-sm transition-colors duration-200 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white sm:text-sm;
+}
+
+/* Responsive tables */
+table {
+  @apply w-full border-collapse;
+}
+
+th, td {
+  @apply px-4 py-2 text-left;
+}
+
+/* Responsive lists */
+ul, ol {
+  @apply space-y-2;
+}
+
+/* Responsive code blocks */
+pre, code {
+  @apply rounded-md bg-gray-100 p-2 text-sm transition-colors duration-200 dark:bg-gray-800;
+}
+
+/* Responsive blockquotes */
+blockquote {
+  @apply border-l-4 border-primary-500 pl-4 italic;
 }
