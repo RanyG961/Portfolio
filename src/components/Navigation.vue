@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Dialog } from '@headlessui/vue'
+import { Dialog, DialogPanel, DialogOverlay } from '@headlessui/vue'
 import DarkModeToggle from './DarkModeToggle.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 import { useLanguageStore } from '../stores/language'
@@ -57,8 +57,8 @@ const mobileMenuOpen = ref(false)
       </div>
     </nav>
     <Dialog as="div" class="lg:hidden" @close="mobileMenuOpen = false" :open="mobileMenuOpen">
-      <div class="fixed inset-0 z-50" />
-      <Dialog.Panel class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white dark:bg-gray-900 px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10 dark:ring-white/10">
+      <DialogOverlay class="fixed inset-0 z-50 bg-black/30" />
+      <DialogPanel class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white dark:bg-gray-900 px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10 dark:ring-white/10">
         <div class="flex items-center justify-between">
           <a href="#" class="-m-1.5 p-1.5">
             <span class="text-xl font-bold text-gray-900 dark:text-white">RG</span>
@@ -95,13 +95,14 @@ const mobileMenuOpen = ref(false)
               <a
                 href="#contact"
                 class="btn w-full sm:w-auto"
+                @click="mobileMenuOpen = false"
               >
                 {{ languageStore.t.navigation.getInTouch }}
               </a>
             </div>
           </div>
         </div>
-      </Dialog.Panel>
+      </DialogPanel>
     </Dialog>
   </header>
-</template> 
+</template>
