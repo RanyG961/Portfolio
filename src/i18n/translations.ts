@@ -80,7 +80,8 @@ export const translations = {
           description: '2D browser-based multiplayer game with real-time interactions.',
           link: ''
         }
-      ]
+      ],
+      viewProject: 'View Project'
     },
     contact: {
       title: 'Contact',
@@ -89,7 +90,7 @@ export const translations = {
         name: "Name",
         email: "Email",
         message: "Message",
-        send: "Send"
+        send: "Send a message"
       }
     },
     getInTouch: {
@@ -181,7 +182,8 @@ export const translations = {
           description: "Jeu multijoueur 2D basé sur navigateur avec interactions en temps réel",
           link: ""
         }
-      ]
+      ],
+      viewProject: 'Voir le projet'
     },
     contact: {
       title: "Contact",
@@ -190,12 +192,18 @@ export const translations = {
         name: "Nom",
         email: "Email",
         message: "Message",
-        send: "Envoyer"
+        send: "Envoyer un mail"
       }
     },
     getInTouch: {
       title: "Me Contacter",
-      subtitle: "Je suis toujours ouvert à discuter de nouveaux projets, d’idées créatives ou d’opportunités pour faire partie de vos visions.",
+      subtitle: "Je suis toujours ouvert à discuter de nouveaux projets, d'idées créatives ou d'opportunités pour faire partie de vos visions.",
+      form: {
+        name: 'Nom',
+        email: 'Email',
+        message: 'Message',
+        send: 'Envoyer le message'
+      }
     },
     footer: {
       copyright: "Tous droits réservés"
@@ -242,5 +250,4 @@ export const translations = {
       ]
     }
   }
-
 } 
